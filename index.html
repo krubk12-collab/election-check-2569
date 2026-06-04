@@ -71,6 +71,7 @@
     border-radius: 7px; padding: 2px 10px; font-weight: 700; font-size: .85rem; margin-right: 6px;
   }
   .voter-card .pill.seat { background: #fef3c7; color: #92400e; }
+  .voter-card .pill.code { background: #ede9fe; color: #6d28d9; }
 
   .empty-state, .prompt-state {
     text-align: center; color: #64748b; padding: 30px 12px;
@@ -99,6 +100,7 @@
   th:last-child { border-radius: 0 9px 0 0; }
   td { padding: 11px 12px; font-size: .98rem; border-bottom: 1px solid #f1f5f9; }
   td.no { text-align: center; color: #94a3b8; font-weight: 700; }
+  td.code { color: #6d28d9; font-weight: 600; font-size: .9rem; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
   tr:nth-child(even) td { background: #f8fafc; }
 
@@ -247,6 +249,7 @@ function renderSearch(students, q) {
         <div class="vmeta">
           <span class="pill">${esc(s.class_name || '—')}</span>
           ${s.student_number ? `<span class="pill seat">เลขที่ ${s.student_number}</span>` : ''}
+          ${s.student_code ? `<span class="pill code">เลขประจำตัว ${esc(s.student_code)}</span>` : ''}
           มีสิทธิ์เลือกตั้ง
         </div>
       </div>
@@ -297,6 +300,7 @@ function renderRoster(students, classId) {
   const rows = students.map(s => `
     <tr>
       <td class="no">${s.student_number || ''}</td>
+      <td class="code">${esc(s.student_code || '')}</td>
       <td>${esc(s.full_name)}</td>
     </tr>`).join('');
 
@@ -306,7 +310,7 @@ function renderRoster(students, classId) {
       <span class="rcount">ผู้มีสิทธิ์ ${students.length} คน</span>
     </div>
     <table>
-      <thead><tr><th>เลขที่</th><th>ชื่อ-นามสกุล</th></tr></thead>
+      <thead><tr><th>เลขที่</th><th>เลขประจำตัว</th><th>ชื่อ-นามสกุล</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
